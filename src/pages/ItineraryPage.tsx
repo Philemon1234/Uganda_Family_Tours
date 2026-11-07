@@ -2,7 +2,7 @@ import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FaCheck, FaShieldHeart } from 'react-icons/fa6'
-import { FiArrowRight, FiCheckCircle, FiChevronLeft, FiChevronRight, FiPhone, FiX } from 'react-icons/fi'
+import { FiArrowRight, FiCheck, FiCheckCircle, FiChevronLeft, FiChevronRight, FiPhone, FiX } from 'react-icons/fi'
 import { SafariLoaderOverlay } from '../components/SafariTrailLoader'
 import TourRouteMap from '../components/TourRouteMap'
 import { tours, type ItineraryDay, type Tour } from '../data/tours'
@@ -331,19 +331,21 @@ export function ItineraryPage({ slug, onBook, onPackageLoad }: ItineraryPageProp
             {highlights.length > 0 ? (
               <section id="highlights" className="scroll-mt-28">
                 <h2 className="content-title text-safe">{t('tourDetails.tourHighlights')}</h2>
-                <div className="mt-6 grid min-w-0 gap-4 md:grid-cols-2">
+                <ul className="mt-6 grid min-w-0 grid-cols-1 gap-x-8 gap-y-5 lg:grid-cols-2">
                   {highlights.map((highlight) => (
-                    <div key={highlight.id} className="flex min-w-0 items-start gap-3 rounded-2xl border border-border/75 bg-white px-4 py-4 text-muted shadow-[0_14px_34px_rgba(17,24,39,0.04)]">
-                      <FiCheckCircle className="mt-1 shrink-0 text-primary/90" />
+                    <li key={highlight.id} className="flex min-w-0 items-start gap-3 text-muted">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-white" aria-hidden="true">
+                        <FiCheck className="h-4 w-4" strokeWidth={2.5} />
+                      </span>
                       <div className="min-w-0">
                         <p className="text-safe font-medium text-ink">{highlight.title}</p>
                         {highlight.description ? (
                           <p className="text-safe mt-1 text-sm leading-6 text-muted">{highlight.description}</p>
                         ) : null}
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
             ) : null}
 
