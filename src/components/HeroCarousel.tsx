@@ -91,7 +91,7 @@ export function HeroCarousel() {
     <div className="home-hero-content relative z-10 flex min-h-[92svh] w-full flex-col px-6 pb-32 pt-32 text-white md:px-10 lg:px-16 lg:pb-28 lg:pt-44" style={contentStyle}>
       <div className="w-full max-w-3xl break-words [overflow-wrap:anywhere]" role="group" aria-roledescription="slide" aria-label={`Slide ${activeIndex + 1} of ${slides.length}`}>
         {active.pre_title && <p key={`${active.id}-kicker`} className="hero-kicker luxury-script text-3xl leading-none text-white/95 md:text-4xl">{active.pre_title}</p>}
-        <h1 key={`${active.id}-title`} className="hero-title mt-2 text-[clamp(1.75rem,7vw,4.5rem)] font-normal leading-tight">{active.title}</h1>
+        <h1 key={`${active.id}-title`} className="hero-title font-arson mt-2 text-[clamp(1.75rem,7vw,4.5rem)] font-bold leading-tight">{active.title}</h1>
         {active.subtitle && <p key={`${active.id}-subtitle`} className="hero-copy mt-5 text-base leading-7 text-white/90 md:text-lg md:leading-8">{active.subtitle}</p>}
         {active.button_text && isSafeHeroLink(active.button_url) && <a key={`${active.id}-action`} className="hero-action btn-primary mt-8 max-w-full whitespace-normal px-5 py-3 text-center text-[0.7rem] md:px-6 md:py-3.5 md:text-[0.76rem]" href={active.button_url} style={{ backgroundColor: '#FB770D' }}>{active.button_text} <FiArrowRight className="shrink-0" /></a>}
       </div>

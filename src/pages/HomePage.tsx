@@ -132,7 +132,7 @@ export function HomePage({ customization, onInquiry }: HomePageProps) {
           <MotionReveal>
             <div className="mx-auto max-w-5xl text-center">
               <p className="luxury-script text-2xl leading-none text-white md:text-3xl">{customization.story.label || t('home.story.label')}</p>
-              <h2 className="mx-auto mt-1 max-w-4xl text-xl font-black leading-tight text-white md:text-3xl">
+              <h2 className="font-arson mx-auto mt-1 max-w-4xl text-xl font-bold leading-tight text-white md:text-3xl">
                 {customization.story.title || t('home.story.title')}
               </h2>
               <div className="mx-auto mt-8 max-w-4xl space-y-6 text-base leading-7 text-white md:text-lg md:leading-7">
@@ -273,7 +273,7 @@ export function HomePage({ customization, onInquiry }: HomePageProps) {
             <MotionReveal delay={100}>
               <div className="mx-auto max-w-xl lg:mx-0">
                 <p className="luxury-script text-2xl leading-none text-ink md:text-3xl">{customization.journey.label || t('home.journey.label')}</p>
-                <h2 className="mt-1 text-2xl font-black leading-tight text-ink md:text-3xl">{customization.journey.title || t('home.journey.title')}</h2>
+                <h2 className="font-arson mt-1 text-2xl font-bold leading-tight text-ink md:text-3xl">{customization.journey.title || t('home.journey.title')}</h2>
                 <p className="mt-5 text-base leading-8 text-muted md:text-lg">{customization.journey.description || t('home.journey.description')}</p>
                 <button className="btn-outline mt-8" type="button" onClick={onInquiry} style={{ borderColor: customization.journey.cta.color, color: customization.journey.cta.color }}>{customization.journey.cta.text || t('home.journey.cta')} <FiArrowRight /></button>
               </div>
@@ -286,7 +286,7 @@ export function HomePage({ customization, onInquiry }: HomePageProps) {
         <div className="container-custom">
           <div className="mx-auto max-w-5xl text-center">
             <p className="luxury-script text-2xl leading-none text-white md:text-3xl">{customization.why.label || t('home.why.label')}</p>
-            <h2 className="mt-1 text-2xl font-black leading-tight text-white md:text-3xl">{customization.why.title || t('home.why.title')}</h2>
+            <h2 className="font-arson mt-1 text-2xl font-bold leading-tight text-white md:text-3xl">{customization.why.title || t('home.why.title')}</h2>
             <p className="mx-auto mt-5 max-w-4xl text-lg leading-8 text-white/72">
               {customization.why.description || t('home.why.description')}
             </p>
