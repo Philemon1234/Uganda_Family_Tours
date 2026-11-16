@@ -335,14 +335,19 @@ img {
   background-position: center;
 }
 
-.home-page {
+.home-page,
+.about-page {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+}
+
+.home-page {
   background: #faf7f2;
 }
 
-.home-fixed-giraffe {
+.home-fixed-giraffe,
+.about-fixed-background {
   pointer-events: none;
   position: fixed;
   right: 0;
@@ -364,7 +369,8 @@ img {
   position: relative;
 }
 
-.home-light-section > .container-custom {
+.home-light-section > .container-custom,
+.about-page > section > .container-custom {
   position: relative;
   z-index: 2;
 }
@@ -381,8 +387,19 @@ img {
   background: rgb(255 250 245 / 0.76);
 }
 
+.about-page > section:not(:last-child) {
+  position: relative;
+  background: rgb(254 207 151 / 0.76);
+}
+
+.about-page > section:last-child {
+  position: relative;
+  z-index: 2;
+}
+
 @media (max-width: 768px) {
-  .home-fixed-giraffe {
+  .home-fixed-giraffe,
+  .about-fixed-background {
     height: min(96vh, 40rem);
   }
 }

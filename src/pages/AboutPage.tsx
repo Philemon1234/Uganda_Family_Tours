@@ -6,6 +6,7 @@ import originsImage from '../assets/footer/UFT Website Work-01.jpg'
 import charityOne from '../assets/4.jpeg'
 import charityTwo from '../assets/pic1.jpg'
 import aboutFooterImage from '../assets/footer/UFT Website Work-02.jpg'
+import aboutBackground from '../assets/UFT Abouts Part-01.png'
 import { MotionReveal } from '../components/MotionReveal'
 import { FooterImageBand } from '../components/FooterImageBand'
 import { SectionHeader } from '../components/SectionHeader'
@@ -30,7 +31,8 @@ export function AboutPage({ onInquiry }: AboutPageProps) {
   ]
 
   return (
-    <main className="bg-[#FECF97] pt-16 text-ink md:pt-24">
+    <main className="about-page bg-[#FECF97] pt-16 text-ink md:pt-24">
+      <img className="about-fixed-background" src={aboutBackground} alt="" aria-hidden="true" />
       <section className="bg-[#FECF97] pb-14 pt-5 md:pb-20 md:pt-10">
         <div className="container-custom [&_h2]:text-ink [&_p]:text-[#4f4a32]">
           <SectionHeader
