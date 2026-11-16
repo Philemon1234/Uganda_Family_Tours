@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { PiArrowUpLight } from 'react-icons/pi'
 import {
-  PiArrowUpLight,
-  PiCompassBold,
-  PiHouseLineBold,
-  PiListBold,
-  PiUserBold,
-  PiWhatsappLogoBold,
-} from 'react-icons/pi'
+  RiCompass3Fill,
+  RiHome5Fill,
+  RiMenuFill,
+  RiUserFill,
+  RiWhatsappFill,
+} from 'react-icons/ri'
 import type { IconType } from 'react-icons'
 import { MobileSidebarDrawer } from './MobileSidebarDrawer'
 import type { HomeCustomizationContent } from '../../types/homeCustomization'
@@ -20,11 +20,11 @@ type NavItem = {
 }
 
 const navItems: NavItem[] = [
-  { id: 'menu', href: null, icon: PiListBold },
-  { id: 'about', href: '/about', icon: PiUserBold },
-  { id: 'home', href: '/', icon: PiHouseLineBold },
-  { id: 'services', href: '/tours', icon: PiCompassBold },
-  { id: 'whatsapp', href: 'https://wa.me/256703543027', icon: PiWhatsappLogoBold },
+  { id: 'menu', href: null, icon: RiMenuFill },
+  { id: 'about', href: '/about', icon: RiUserFill },
+  { id: 'home', href: '/', icon: RiHome5Fill },
+  { id: 'services', href: '/tours', icon: RiCompass3Fill },
+  { id: 'whatsapp', href: 'https://wa.me/256703543027', icon: RiWhatsappFill },
 ]
 
 export function MobileBottomNav({ navigation }: { navigation: HomeCustomizationContent['nav'] }) {
