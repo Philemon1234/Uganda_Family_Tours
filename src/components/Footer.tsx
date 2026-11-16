@@ -31,7 +31,7 @@ export function Footer({ customization }: { customization: HomeCustomizationCont
           <p className="mt-3 max-w-sm text-xs leading-5 text-white/65 md:mt-5 md:text-sm md:leading-7">{customization.footer.about || t('footer.about')}</p>
         </div>
         <div className="col-span-2 md:col-span-1">
-          <h3 className="footer-title">{t('footer.contact')}</h3>
+          <h3 className="footer-title font-arson font-bold">{t('footer.contact')}</h3>
           <ul className="mt-3 grid gap-2 text-sm text-white/75 sm:grid-cols-3 md:mt-5 md:block md:space-y-3">
             <li><a className="flex min-w-0 gap-2 transition hover:text-primary md:gap-3" href={phoneHref}><FaPhone className="mt-1 shrink-0 text-white" /><span className="truncate">{phoneDisplay}</span></a></li>
             <li><a className="flex min-w-0 gap-2 transition hover:text-primary md:gap-3" href={emailHref}><MdEmail className="mt-1 shrink-0 text-white" /><span className="truncate">{customization.footer.email}</span></a></li>
@@ -39,7 +39,7 @@ export function Footer({ customization }: { customization: HomeCustomizationCont
           </ul>
         </div>
         <div>
-          <h3 className="footer-title">{t('footer.quickLinks')}</h3>
+          <h3 className="footer-title font-arson font-bold">{t('footer.quickLinks')}</h3>
           <ul className="mt-3 space-y-1.5 text-sm text-white/75 md:mt-5 md:space-y-2">
             {customization.footer.quickLinks.map((item) => (
               <li key={item.id}><a className="transition hover:text-primary" href={item.href}>{item.label}</a></li>
@@ -47,7 +47,7 @@ export function Footer({ customization }: { customization: HomeCustomizationCont
           </ul>
         </div>
         <div>
-          <h3 className="footer-title">{t('footer.accept')}</h3>
+          <h3 className="footer-title font-arson font-bold">{t('footer.accept')}</h3>
           <div className="mt-3 flex items-center gap-3 text-3xl md:mt-5">
             <SiVisa className="text-[#1a4ba3]" />
             <FaCcMastercard className="text-[#eb001b]" />
