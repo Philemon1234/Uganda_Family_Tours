@@ -245,6 +245,33 @@ img {
   font-family: "Arson", "Gotham Rounded", ui-sans-serif, system-ui, sans-serif !important;
 }
 
+.navbar-inquiry-button {
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background-color: #FB770D;
+  color: #ffffff;
+  font-family: "Arson", "Gotham Rounded", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: transform 180ms ease;
+}
+
+.navbar-inquiry-button:hover {
+  transform: translateY(-1px);
+}
+
+.navbar-inquiry-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
 @utility btn-outline {
   display: inline-flex;
   align-items: center;
