@@ -1,170 +1,104 @@
-import { FaHandHoldingHeart, FaLeaf, FaPeopleGroup, FaSeedling, FaShieldHeart } from 'react-icons/fa6'
-import { FiArrowRight } from 'react-icons/fi'
-import { useTranslation } from 'react-i18next'
+﻿import { FiArrowRight } from 'react-icons/fi'
 import welcomeImage from '../assets/james-uganda-family-tours-safari.jpg'
 import originsImage from '../assets/footer/UFT Website Work-01.jpg'
-import charityOne from '../assets/4.jpeg'
-import charityTwo from '../assets/pic1.jpg'
+import impactImage from '../assets/pic1.jpg'
 import aboutFooterImage from '../assets/footer/UFT Website Work-02.jpg'
 import aboutBackground from '../assets/UFT Abouts Part-01.png'
 import { MotionReveal } from '../components/MotionReveal'
 import { FooterImageBand } from '../components/FooterImageBand'
 import { SectionHeader } from '../components/SectionHeader'
 
-type AboutPageProps = {
-  onInquiry: () => void
-}
+type AboutPageProps = { onInquiry: () => void }
 
 export function AboutPage({ onInquiry }: AboutPageProps) {
-  const { t } = useTranslation()
-  const initiatives = [
-    { icon: FaLeaf, title: t('aboutPage.initiatives.responsible.title'), text: t('aboutPage.initiatives.responsible.text') },
-    { icon: FaPeopleGroup, title: t('aboutPage.initiatives.community.title'), text: t('aboutPage.initiatives.community.text') },
-    { icon: FaHandHoldingHeart, title: t('aboutPage.initiatives.conservation.title'), text: t('aboutPage.initiatives.conservation.text') },
-    { icon: FaSeedling, title: t('aboutPage.initiatives.eco.title'), text: t('aboutPage.initiatives.eco.text') },
-  ]
-  const trustPoints = [
-    { icon: FaPeopleGroup, title: t('aboutPage.trust.items.local') },
-    { icon: FaShieldHeart, title: t('aboutPage.trust.items.family') },
-    { icon: FaHandHoldingHeart, title: t('aboutPage.trust.items.support') },
-    { icon: FaLeaf, title: t('aboutPage.trust.items.responsible') },
-  ]
-
   return (
     <main className="about-page bg-[#FECF97] pt-16 text-ink md:pt-24">
       <img className="about-fixed-background" src={aboutBackground} alt="" aria-hidden="true" />
       <section className="bg-[#FECF97] pb-14 pt-5 md:pb-20 md:pt-10">
         <div className="container-custom [&_h2]:text-ink [&_p]:text-[#4f4a32]">
-          <SectionHeader
-            title={t('aboutPage.hero.title')}
-            description={t('aboutPage.hero.subtitle')}
-          />
+          <SectionHeader title="About Us" description="Africa is our home. Uganda is our story. You are part of our family." />
         </div>
       </section>
 
       <section className="section-padding bg-[#FECF97]">
-        <div className="container-custom grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-          <MotionReveal>
+        <div className="container-custom grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <MotionReveal className="lg:sticky lg:top-28">
             <div className="overflow-hidden rounded-[1.75rem] shadow-[0_22px_55px_rgba(17,24,39,0.13)]">
-              <img className="aspect-[4/3] w-full object-cover" src={welcomeImage} alt={t('aboutPage.welcome.imageAlt')} />
+              <img className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]" src={welcomeImage} alt="Uganda Family Tours safari experience" />
+              <p className="bg-ink px-7 py-6 font-arson text-xl font-bold leading-snug text-white sm:px-9 sm:text-2xl">Africa is our home. Uganda is our story. You are part of our family.</p>
             </div>
           </MotionReveal>
           <MotionReveal delay={80}>
-            <p className="luxury-script text-2xl leading-none text-ink md:text-3xl">{t('aboutPage.welcome.label')}</p>
-            <h2 className="font-arson mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl">{t('aboutPage.welcome.title')}</h2>
+            <p className="luxury-script text-2xl leading-none text-ink md:text-3xl">Meet our Founder</p>
+            <h2 className="font-arson mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl">Jackson Otwikende</h2>
+            <p className="mt-3 font-semibold text-ink">Founder &amp; CEO | Uganda Family Tours and Safari Company</p>
             <div className="mt-6 space-y-5 text-base leading-8 text-[#4f4a32] md:text-lg">
-              <p>{t('aboutPage.welcome.p1')}</p>
-              <p>{t('aboutPage.welcome.p2')}</p>
+              <p>My name is Jackson Otwikende, Founder and CEO of Uganda Family Tours and Safari Company, a locally owned tour operator based in Kampala, Uganda.</p>
+              <p>My story begins in Pakwach, a historic town along the legendary River Nile in Uganda's Albertine region, traditionally associated in the local Luo language with the meaning "Place of the Leopards."</p>
+              <p>Growing up surrounded by the Nile, rich cultural traditions, breathtaking landscapes, and the wildlife heritage of neighbouring Murchison Falls National Park shaped my deep appreciation for Uganda. Among the stories passed down through generations is the legendary tale of the Spear and the Bead, a treasured part of our land and cultural heritage.</p>
+              <p>My journey in tourism began in 2014 as a tour guide. Years of sharing Uganda with travellers inspired me to establish Uganda Family Tours and Safari Company, with a vision to showcase Uganda in its most authentic and unscripted way.</p>
+              <p>Today, we invite travellers to go beyond sightseeing—to connect with our people, experience our cultures, discover our natural heritage, and become part of our family.</p>
+              <p>I believe tourism should create meaningful experiences while supporting communities and preserving the heritage that makes us who we are.</p>
             </div>
           </MotionReveal>
         </div>
       </section>
 
       <section className="section-padding bg-[#FECF97]">
-        <div className="container-custom grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="container-custom grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <MotionReveal>
-            <p className="luxury-script text-2xl leading-none text-ink md:text-3xl">{t('aboutPage.origins.label')}</p>
-            <h2 className="font-arson mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl">{t('aboutPage.origins.title')}</h2>
+            <h2 className="font-arson text-3xl font-bold leading-tight text-ink md:text-4xl">Why Uganda Family Tours?</h2>
             <span className="mt-4 block h-0.5 w-12 bg-ink" />
             <div className="mt-6 space-y-5 text-base leading-8 text-[#4f4a32] md:text-lg">
-              <p>{t('aboutPage.origins.p1')}</p>
-              <p>{t('aboutPage.origins.p2')}</p>
+              <p>We are proud of Uganda—our home, our identity, and one of the few places on Earth where the past and the future come together in one extraordinary journey.</p>
+              <p>Imagine a land where ancient traditions live alongside modern discoveries, where timeless landscapes meet new adventures, and where every journey reveals another side of Africa.</p>
+              <p>One day, you're immersed in the vibrant energy of our cities and the warmth of our people. The next, you're standing face to face with mountain gorillas in their natural habitat. And before you know it, you're drifting along the legendary River Nile on a relaxing cruise.</p>
+              <p>We believe nobody can tell our story better than we can. That's why every guest becomes part of our ever-growing family. Through meaningful travel experiences, we welcome you to discover our home, connect with our people, and become part of our story.</p>
             </div>
           </MotionReveal>
-          <MotionReveal delay={90}>
-            <div className="overflow-hidden rounded-[1.75rem] shadow-soft">
-              <img className="aspect-[4/3] w-full object-cover" src={originsImage} alt={t('aboutPage.origins.imageAlt')} />
+          <MotionReveal delay={90} className="lg:h-full">
+            <div className="h-full overflow-hidden rounded-[1.75rem] shadow-soft">
+              <img className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full" src={originsImage} alt="A safari experience in Uganda" />
             </div>
           </MotionReveal>
         </div>
       </section>
 
       <section className="section-padding bg-[#FECF97]">
-        <div className="container-custom">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="luxury-script text-2xl leading-none text-ink md:text-3xl">{t('aboutPage.initiatives.label')}</p>
-            <h2 className="font-arson mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl">{t('aboutPage.initiatives.title')}</h2>
-            <span className="mx-auto mt-4 block h-0.5 w-12 bg-ink" />
-            <p className="mt-5 leading-7 text-[#4f4a32]">{t('aboutPage.initiatives.description')}</p>
-          </div>
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {initiatives.map(({ icon: Icon, title, text }, index) => (
-              <MotionReveal key={title} delay={index * 80}>
-                <article className="h-full border-t border-ink/25 px-1 py-5 text-center transition hover:border-ink sm:py-6">
-                  <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-ink text-lg text-white sm:h-12 sm:w-12 sm:text-xl">
-                    <Icon />
-                  </span>
-                  <h3 className="mt-4 text-sm font-black leading-5 text-ink sm:mt-5 sm:text-base">{title}</h3>
-                  <p className="mt-2 text-xs leading-5 text-[#4f4a32] sm:mt-3 sm:text-sm sm:leading-6">{text}</p>
-                </article>
-              </MotionReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding bg-[#FECF97]">
-        <div className="container-custom grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="container-custom mx-auto max-w-4xl text-center">
           <MotionReveal>
-            <div className="relative overflow-hidden rounded-[1.75rem] shadow-soft">
-              <img className="aspect-[4/3] w-full object-cover" src={charityTwo} alt={t('aboutPage.impact.imageAlt')} />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+            <h2 className="font-arson text-3xl font-bold leading-tight text-ink md:text-4xl">What Do Our Guests Get?</h2>
+            <span className="mx-auto mt-4 block h-0.5 w-12 bg-ink" />
+            <div className="mt-6 space-y-5 text-base leading-8 text-[#4f4a32] md:text-lg">
+              <p>We don't promise to offer the cheapest safaris on the internet. Instead, we offer something far more valuable: peace of mind, trust, and the confidence that your money is well spent.</p>
+              <p>From the initial planning stages to the completion of your journey, we provide prompt logistical support, seamless arrangements, and expert guidance every step of the way.</p>
+              <p>Our guides and trip planners are passionate locals who genuinely love this land, understand its people and cultures, and care deeply about the experiences we create and the reputation of our homeland.</p>
+              <p>With us, you're not just booking a safari. You're travelling with people who care.</p>
+            </div>
+          </MotionReveal>
+        </div>
+      </section>
+
+      <section className="section-padding bg-[#FECF97]">
+        <div className="container-custom grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <MotionReveal className="lg:h-full">
+            <div className="h-full overflow-hidden rounded-[1.75rem] shadow-soft">
+              <img className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full" src={impactImage} alt="Community experience in Uganda" />
             </div>
           </MotionReveal>
           <MotionReveal delay={80}>
-            <p className="luxury-script text-2xl leading-none text-ink md:text-3xl">{t('aboutPage.impact.label')}</p>
-            <h2 className="font-arson mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl">{t('aboutPage.impact.title')}</h2>
-            <p className="mt-6 text-base leading-8 text-[#4f4a32] md:text-lg">{t('aboutPage.impact.description')}</p>
+            <h2 className="font-arson text-3xl font-bold leading-tight text-ink md:text-4xl">Our Impact – Tourism That Gives Back</h2>
+            <div className="mt-6 space-y-5 text-base leading-8 text-[#4f4a32] md:text-lg">
+              <p>Our greatest contribution is supporting initiatives that empower communities living around conservation areas. For generations, these communities have shared their land and natural resources with wildlife. However, the changing relationship between communities and protected areas has left some families facing economic hardship and social challenges, with women and children often among the most affected.</p>
+              <p>Recognising these challenges inspired us to establish the Tujenge Project, an initiative dedicated to creating opportunities through education and economic empowerment.</p>
+              <p>Through Tujende, we support the education of girls by helping them stay in school, while empowering single mothers by connecting them with markets for their handmade crafts and artwork.</p>
+              <p>We believe conservation and community wellbeing should go hand in hand. Through responsible tourism, we want local communities to become active beneficiaries of the natural and cultural heritage they help protect.</p>
+            </div>
+            <button className="mt-8 inline-flex items-center justify-center gap-2 rounded-full border border-ink bg-ink px-7 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white transition hover:-translate-y-0.5 hover:bg-transparent hover:text-ink" type="button" onClick={onInquiry}>Ask about responsible travel <FiArrowRight /></button>
           </MotionReveal>
         </div>
       </section>
-
-      <section className="section-padding bg-[#FECF97]">
-        <div className="container-custom">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="luxury-script text-2xl leading-none text-ink md:text-3xl">{t('aboutPage.charities.label')}</p>
-            <h2 className="font-arson mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl">{t('aboutPage.charities.title')}</h2>
-          </div>
-          <div className="mt-12 grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-            <MotionReveal>
-              <div className="relative overflow-hidden rounded-[1.75rem] shadow-soft">
-                <img className="aspect-[4/3] w-full object-cover" src={charityOne} alt={t('aboutPage.charities.mammadu.imageAlt')} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
-              </div>
-            </MotionReveal>
-            <MotionReveal delay={80}>
-              <p className="luxury-script text-2xl leading-none text-ink md:text-3xl">{t('aboutPage.charities.label')}</p>
-              <h3 className="font-arson mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl">{t('aboutPage.charities.mammadu.title')}</h3>
-              <div className="mt-6 space-y-5 text-base leading-8 text-[#4f4a32] md:text-lg">
-                <p>{t('aboutPage.charities.mammadu.p1')}</p>
-                <p>{t('aboutPage.charities.mammadu.p2')}</p>
-              </div>
-              <button className="mt-8 inline-flex items-center justify-center gap-2 rounded-full border border-ink bg-ink px-7 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white transition hover:-translate-y-0.5 hover:bg-transparent hover:text-ink" type="button" onClick={onInquiry}>{t('aboutPage.charities.visit')} <FiArrowRight /></button>
-            </MotionReveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding bg-[#FECF97]">
-        <div className="container-custom">
-          <div className="mx-auto max-w-4xl text-center">
-            <p className="luxury-script text-2xl leading-none text-ink md:text-3xl">{t('aboutPage.trust.label')}</p>
-            <h2 className="font-arson mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl">{t('aboutPage.trust.title')}</h2>
-          </div>
-          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {trustPoints.map(({ icon: Icon, title }, index) => (
-              <MotionReveal key={title} delay={index * 70}>
-                <div className="h-full rounded-[1.25rem] border border-ink/15 bg-white/30 p-5 text-center shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
-                  <Icon className="mx-auto text-2xl text-ink" />
-                  <p className="mt-4 text-sm font-black leading-6 text-ink">{title}</p>
-                </div>
-              </MotionReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <FooterImageBand src={aboutFooterImage} alt={t('aboutPage.cta.title')} zoom={1.14} />
+      <FooterImageBand src={aboutFooterImage} alt="Discover Uganda with Uganda Family Tours" zoom={1.14} />
     </main>
   )
 }
