@@ -272,7 +272,7 @@ export function ToursPage({ onInquiry }: { onInquiry: () => void }) {
           )}
         </div>
       </section>
-      <FooterImageBand src={toursFooterImage} alt={t('toursPage.ctaTitle')} zoom={1.25} onInquiry={onInquiry} />
+      <FooterImageBand src={toursFooterImage} alt={t('toursPage.ctaTitle')} zoom={1.25} onInquiry={onInquiry} showTripPlanning={false} />
     </main>
   )
 }

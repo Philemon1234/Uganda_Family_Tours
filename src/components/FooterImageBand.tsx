@@ -5,12 +5,13 @@ type FooterImageBandProps = {
   alt: string
   zoom?: number
   onInquiry: () => void
+  showTripPlanning?: boolean
 }
 
-export function FooterImageBand({ src, alt, zoom = 1, onInquiry }: FooterImageBandProps) {
+export function FooterImageBand({ src, alt, zoom = 1, onInquiry, showTripPlanning = true }: FooterImageBandProps) {
   return (
     <>
-    <TripPlanningSection onInquiry={onInquiry} />
+    {showTripPlanning && <TripPlanningSection onInquiry={onInquiry} />}
     <section className="-mb-px overflow-hidden bg-dark" aria-label={alt}>
       <img
         className="block h-auto w-full"
