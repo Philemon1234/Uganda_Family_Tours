@@ -1,0 +1,47 @@
+{
+  "title": "About Us",
+  "intro": "Africa is our home. Uganda is our story. You are part of our family.",
+  "heroImage": "",
+  "founderImage": "",
+  "founderName": "Jackson Otwikende",
+  "founderRole": "Founder & CEO | Uganda Family Tours and Safari Company",
+  "founderIntro": "My name is Jackson Otwikende, Founder and CEO of Uganda Family Tours and Safari Company, a locally owned tour operator based in Kampala, Uganda.\n\nMy journey in tourism began in 2014 as a tour guide. Years of sharing Uganda with travellers inspired me to establish Uganda Family Tours and Safari Company, with a vision to showcase Uganda in its most authentic and unscripted way.\n\nToday, we invite travellers to go beyond sightseeing—to connect with our people, experience our cultures, discover our natural heritage, and become part of our family.",
+  "sections": [
+    {
+      "slug": "our-story",
+      "title": "Our Story",
+      "description": "My name is Jackson Otwikende, Founder and CEO of Uganda Family Tours and Safari Company, a locally owned tour operator based in Kampala, Uganda.",
+      "image": "",
+      "heroImage": "",
+      "body": "My name is Jackson Otwikende, Founder and CEO of Uganda Family Tours and Safari Company, a locally owned tour operator based in Kampala, Uganda.\n\nMy story begins in Pakwach, a historic town along the legendary River Nile in Uganda's Albertine region, traditionally associated in the local Luo language with the meaning \"Place of the Leopards.\"\n\nGrowing up surrounded by the Nile, rich cultural traditions, breathtaking landscapes, and the wildlife heritage of neighbouring Murchison Falls National Park shaped my deep appreciation for Uganda. Among the stories passed down through generations is the legendary tale of the Spear and the Bead, a treasured part of our land and cultural heritage.\n\nMy journey in tourism began in 2014 as a tour guide. Years of sharing Uganda with travellers inspired me to establish Uganda Family Tours and Safari Company, with a vision to showcase Uganda in its most authentic and unscripted way.\n\nToday, we invite travellers to go beyond sightseeing—to connect with our people, experience our cultures, discover our natural heritage, and become part of our family.\n\nI believe tourism should create meaningful experiences while supporting communities and preserving the heritage that makes us who we are.",
+      "active": true
+    },
+    {
+      "slug": "why-uganda-family-tours",
+      "title": "Why Uganda Family Tours?",
+      "description": "We are proud of Uganda—our home, our identity, and one of the few places on Earth where the past and the future come together in one extraordinary journey.",
+      "image": "",
+      "heroImage": "",
+      "body": "We are proud of Uganda—our home, our identity, and one of the few places on Earth where the past and the future come together in one extraordinary journey.\n\nImagine a land where ancient traditions live alongside modern discoveries, where timeless landscapes meet new adventures, and where every journey reveals another side of Africa.\n\nOne day, you're immersed in the vibrant energy of our cities and the warmth of our people. The next, you're standing face to face with mountain gorillas in their natural habitat. And before you know it, you're drifting along the legendary River Nile on a relaxing cruise.\n\nWe believe nobody can tell our story better than we can. That's why every guest becomes part of our ever-growing family. Through meaningful travel experiences, we welcome you to discover our home, connect with our people, and become part of our story.",
+      "active": true
+    },
+    {
+      "slug": "what-our-guests-get",
+      "title": "What Do Our Guests Get?",
+      "description": "We don't promise to offer the cheapest safaris on the internet. Instead, we offer something far more valuable: peace of mind, trust, and the confidence that your money is well spent.",
+      "image": "",
+      "heroImage": "",
+      "body": "We don't promise to offer the cheapest safaris on the internet. Instead, we offer something far more valuable: peace of mind, trust, and the confidence that your money is well spent.\n\nFrom the initial planning stages to the completion of your journey, we provide prompt logistical support, seamless arrangements, and expert guidance every step of the way.\n\nOur guides and trip planners are passionate locals who genuinely love this land, understand its people and cultures, and care deeply about the experiences we create and the reputation of our homeland.\n\nWith us, you're not just booking a safari. You're travelling with people who care.",
+      "active": true
+    },
+    {
+      "slug": "our-impact",
+      "title": "Our Impact ? Tourism That Gives Back",
+      "description": "Our greatest contribution is supporting initiatives that empower communities living around conservation areas. For generations, these communities have shared their land and natural resources with wildlife. However, the changing relationship between communities and protected areas has left some families facing economic hardship and social challenges, with women and children often among the most affected.",
+      "image": "",
+      "heroImage": "",
+      "body": "Our greatest contribution is supporting initiatives that empower communities living around conservation areas. For generations, these communities have shared their land and natural resources with wildlife. However, the changing relationship between communities and protected areas has left some families facing economic hardship and social challenges, with women and children often among the most affected.\n\nRecognising these challenges inspired us to establish the Tujenge Project, an initiative dedicated to creating opportunities through education and economic empowerment.\n\nThrough Tujende, we support the education of girls by helping them stay in school, while empowering single mothers by connecting them with markets for their handmade crafts and artwork.\n\nWe believe conservation and community wellbeing should go hand in hand. Through responsible tourism, we want local communities to become active beneficiaries of the natural and cultural heritage they help protect.",
+      "active": true
+    }
+  ]
+}

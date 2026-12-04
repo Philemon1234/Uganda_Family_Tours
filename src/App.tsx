@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
+import { TripPlanningSection } from './components/TripPlanningSection'
 import { BookingModal } from './components/BookingModal'
 import { InquiryModal } from './components/InquiryModal'
 import { ScrollToTop } from './components/ScrollToTop'
@@ -9,7 +10,7 @@ import { MobileBottomNav } from './components/navigation/MobileBottomNav'
 import { HomePage } from './pages/HomePage'
 import { ToursPage } from './pages/ToursPage'
 import { ItineraryPage } from './pages/ItineraryPage'
-import { AboutPage } from './pages/AboutPage'
+import { AboutPage, AboutDetailPage } from './pages/AboutPage'
 import { tours, type Tour } from './data/tours'
 import { defaultHomeCustomization } from './services/homeCustomizationDefaults'
 import { getPublishedHomepageCustomization, subscribeToHomepageCustomizationChanges } from './services/homeCustomizationService'
@@ -70,10 +71,12 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage customization={homeCustomization} onInquiry={openInquiry} />} />
           <Route path="/about" element={<AboutPage onInquiry={openInquiry} />} />
-          <Route path="/tours" element={<ToursPage />} />
+          <Route path="/about/:slug" element={<AboutDetailPage onInquiry={openInquiry} />} />
+          <Route path="/tours" element={<ToursPage onInquiry={openInquiry} />} />
           <Route path="/tours/:tourId" element={<ItineraryRoute onBook={openBooking} onPackageLoad={setActiveTourPackageId} />} />
         </Routes>
       </div>
+      {location.pathname.startsWith('/tours/') && <TripPlanningSection onInquiry={openInquiry} />}
       <Footer customization={homeCustomization} />
       <MobileBottomNav navigation={homeCustomization.nav} />
       <BookingModal isOpen={isBookingOpen} tour={bookingTour} onClose={() => setIsBookingOpen(false)} />

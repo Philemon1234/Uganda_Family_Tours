@@ -49,7 +49,7 @@ function matchesRegionFilter(tour: Tour, region: RegionFilter) {
   return isExplicitEastAfricaTour || (includesUganda && includesNeighboringCountry)
 }
 
-export function ToursPage() {
+export function ToursPage({ onInquiry }: { onInquiry: () => void }) {
   const { t } = useTranslation()
   const [tours, setTours] = useState<Tour[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -272,7 +272,7 @@ export function ToursPage() {
           )}
         </div>
       </section>
-      <FooterImageBand src={toursFooterImage} alt={t('toursPage.ctaTitle')} zoom={1.25} />
+      <FooterImageBand src={toursFooterImage} alt={t('toursPage.ctaTitle')} zoom={1.25} onInquiry={onInquiry} />
     </main>
   )
 }

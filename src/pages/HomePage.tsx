@@ -314,7 +314,7 @@ export function HomePage({ customization, onInquiry }: HomePageProps) {
       </MotionReveal>
 
       <div className="home-solid-section">
-        <FooterImageBand src={customization.footerBand.src || homeFooterImage} alt={customization.footerBand.alt || t('home.finalCta.title')} />
+        <FooterImageBand src={customization.footerBand.src || homeFooterImage} alt={customization.footerBand.alt || t('home.finalCta.title')} onInquiry={onInquiry} />
       </div>
 
       <dialog
