@@ -3,14 +3,12 @@ import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   FaFacebookF,
-  FaHome,
-  FaMapMarkerAlt,
   FaTimes,
-  FaUser,
   FaWhatsapp,
   FaYoutube,
 } from 'react-icons/fa'
-import logo from '../../assets/New logo.png'
+import logo from '../../assets/UFT-Logo-PNG.png'
+import { FiArrowUpRight, FiChevronRight } from 'react-icons/fi'
 import type { HomeCustomizationContent } from '../../types/homeCustomization'
 import { isSafeHeroLink } from '../../utils/heroSlider'
 
@@ -20,16 +18,15 @@ type MobileSidebarDrawerProps = {
   navigation: HomeCustomizationContent['nav']
 }
 
-const navigationIcons = { home: FaHome, tours: FaMapMarkerAlt, about: FaUser }
 const defaultLabels: Record<string, string> = { home: 'Home', tours: 'Tours', about: 'About Us' }
 const labelKeys: Record<string, string> = { home: 'navbar.home', tours: 'navbar.tours', about: 'navbar.about' }
 
 export function MobileSidebarDrawer({ isOpen, onClose, navigation }: MobileSidebarDrawerProps) {
   const { t } = useTranslation()
   const location = useLocation()
-  const drawerItems = navigation.links.filter(item => isSafeHeroLink(item.href)).map(item => ({ ...item, icon: navigationIcons[item.id as keyof typeof navigationIcons] || FaMapMarkerAlt }))
+  const drawerItems = navigation.links.filter(item => isSafeHeroLink(item.href)).map(item => ({ ...item }))
   // Preserve the existing mobile WhatsApp shortcut alongside the managed links.
-  if (!drawerItems.some(item => item.href === 'https://wa.me/256703543027')) drawerItems.push({ id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/256703543027', icon: FaWhatsapp })
+  if (!drawerItems.some(item => item.href === 'https://wa.me/256703543027')) drawerItems.push({ id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/256703543027' })
 
   useEffect(() => {
     if (!isOpen) return
@@ -65,41 +62,37 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation }: MobileSideb
       <aside
         role="dialog"
         aria-modal="true"
-        className={`relative flex h-screen w-[82vw] max-w-[340px] flex-col rounded-none bg-white px-4 py-7 shadow-[20px_0_50px_rgba(0,0,0,0.18)] transition-transform duration-300 ease-out ${
+        className={`relative flex h-[100dvh] w-[88vw] max-w-[400px] flex-col overflow-y-auto bg-white shadow-[20px_0_50px_rgba(0,0,0,0.18)] transition-transform duration-300 ease-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-between gap-4">
-          <img className="h-10 w-auto object-contain" src={logo} alt={navigation.logo.alt || t('common.logoAlt')} onError={event => { if (event.currentTarget.getAttribute('src') !== logo) event.currentTarget.src = logo }} />
+        <div className="flex items-center justify-between gap-4 px-5 py-5">
+          <Link to="/" onClick={onClose} className="inline-flex items-center">
+            <img className="h-10 w-auto object-contain brightness-0" src={logo} alt={navigation.logo.alt || t('common.logoAlt')} />
+          </Link>
           <button
             type="button"
             aria-label={t('common.close')}
-            className="grid h-11 w-11 place-items-center rounded-full bg-primary/10 text-lg text-primary transition hover:bg-primary hover:text-ink"
+            className="grid h-11 w-11 place-items-center text-lg text-ink transition hover:text-primary"
             onClick={onClose}
           >
             <FaTimes />
           </button>
         </div>
 
-        <nav className="mt-8 space-y-4" aria-label={t('mobileNav.drawerAriaLabel')}>
+        <nav className="px-5" aria-label={t('mobileNav.drawerAriaLabel')}>
           {drawerItems.map((item) => {
-            const Icon = item.icon
             const active = isActive(item.href)
+            const external = /^(https?:|mailto:|tel:)/i.test(item.href)
             const content = (
               <>
-                <span
-                  className={`grid h-9 w-9 place-items-center rounded-full text-sm ${
-                    active ? 'bg-white/25 text-white' : 'bg-primary/10 text-primary'
-                  }`}
-                >
-                  <Icon />
-                </span>
                 <span>{labelKeys[item.id] && item.label === defaultLabels[item.id] ? t(labelKeys[item.id]) : item.label}</span>
+                {external ? <FiArrowUpRight aria-hidden="true" className="text-xl" /> : <FiChevronRight aria-hidden="true" className="text-xl" />}
               </>
             )
 
-            const className = `flex w-full items-center gap-4 rounded-2xl px-3 py-3.5 text-base font-semibold transition ${
-              active ? 'bg-primary text-white shadow-[0_14px_28px_rgba(255,164,96,0.18)]' : 'text-ink hover:bg-primary/8'
+            const className = `flex min-h-[76px] w-full items-center justify-between gap-4 border-b border-black/15 text-left text-base font-medium transition hover:text-primary ${
+              active ? 'text-primary' : 'text-ink'
             }`
 
             if (/^(https?:|mailto:|tel:)/i.test(item.href)) {
@@ -126,15 +119,15 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation }: MobileSideb
           })}
         </nav>
 
-        <div className="mt-auto border-t border-border pt-6">
-          <p className="text-sm font-bold text-muted">{t('footer.social')}</p>
-          <div className="mt-4 flex gap-4">
+        <div className="mt-auto bg-[#f2f2f2] px-5 pb-32 pt-8">
+          <p className="text-sm font-semibold text-ink">{t('footer.social')}</p>
+          <div className="mt-6 flex justify-center gap-3 border-t border-black/15 pt-5">
             <a
               href="https://www.facebook.com/ugandafamilytours"
               aria-label={t('social.facebook')}
               target="_blank"
               rel="noreferrer"
-              className="grid h-12 w-12 place-items-center rounded-full bg-primary text-lg text-ink transition hover:bg-[#263238] hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-full border border-ink text-sm text-ink transition hover:bg-ink hover:text-white"
             >
               <FaFacebookF />
             </a>
@@ -143,7 +136,7 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation }: MobileSideb
               aria-label={t('social.youtube')}
               target="_blank"
               rel="noreferrer"
-              className="grid h-12 w-12 place-items-center rounded-full bg-primary text-lg text-ink transition hover:bg-[#263238] hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-full border border-ink text-sm text-ink transition hover:bg-ink hover:text-white"
             >
               <FaYoutube />
             </a>
@@ -152,7 +145,7 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation }: MobileSideb
               aria-label={t('social.whatsapp')}
               target="_blank"
               rel="noreferrer"
-              className="grid h-12 w-12 place-items-center rounded-full bg-primary text-lg text-ink transition hover:bg-[#263238] hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-full border border-ink text-sm text-ink transition hover:bg-ink hover:text-white"
             >
               <FaWhatsapp />
             </a>

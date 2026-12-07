@@ -7,7 +7,7 @@ import impactImage from '../assets/pic1.jpg'
 import gorillaImage from '../assets/gorilla-7708328_1280.jpg'
 import lionImage from '../assets/cover_1669-Tree-Climbing-Lions.jpg'
 import footerImage from '../assets/footer/UFT Website Work-02.jpg'
-import { FooterImageBand } from '../components/FooterImageBand'
+import { TripPlanningSection } from '../components/TripPlanningSection'
 import { supabase } from '../lib/supabaseClient'
 import defaults from '../data/aboutDefaults.json'
 
@@ -37,18 +37,18 @@ function useAboutContent() {
 function Paragraphs({ text }: { text: string }) {
   return <div className="space-y-5 text-base leading-8 text-[#4f4a32] md:text-lg">{text.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
 }
-function Hero({ image, title, intro }: { image: string; title: string; intro?: string }) {
-  return <section className="relative flex min-h-[75svh] items-center justify-center overflow-hidden bg-ink px-5 pb-14 pt-28 text-center text-white md:min-h-[85svh] lg:min-h-[95vh]"><img src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" /><div className="absolute inset-0 bg-[#122c33]/60" /><div className="relative w-full max-w-3xl"><h1 className="font-arson break-words text-4xl font-bold md:text-6xl">{title}</h1>{intro && <p className="mt-5 break-words text-base leading-7 md:text-lg">{intro}</p>}</div></section>
+function Hero({ image, title }: { image: string; title: string }) {
+  return <section className="relative flex min-h-[75svh] items-center justify-center overflow-hidden bg-ink px-5 pb-14 pt-28 text-center text-white md:min-h-[85svh] lg:min-h-[95vh]"><img src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" /><div className="absolute inset-0 bg-black/20" /><div className="relative w-full max-w-3xl"><h1 className="font-arson break-words text-4xl font-bold md:text-6xl">{title}</h1></div></section>
 }
 export function AboutPage({ onInquiry }: { onInquiry: () => void }) {
   const content = useAboutContent()
   return <main className="bg-[#FECF97] text-ink">
-    <Hero image={content.heroImage || originsImage} title={content.title} intro={content.intro} />
+    <Hero image={content.heroImage || originsImage} title={content.title} />
     <section className="section-padding"><div className="container-custom mx-auto max-w-4xl">
       <div className="text-center"><p className="luxury-script text-2xl md:text-3xl">Meet our Founder</p><p className="mb-6 mt-3 font-semibold">{content.founderRole}</p><Paragraphs text={content.founderIntro} />{content.sections.some(s => s.slug === 'our-story' && s.active) && <Link to="/about/our-story" className="mt-7 inline-flex items-center gap-2 font-bold text-ink underline underline-offset-4">Meet Our Story <FiArrowRight /></Link>}</div>
     </div></section>
-    <section className="bg-[#f8ead9] py-16 md:py-24"><div className="container-custom"><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{content.sections.map((section) => section.active && <Link key={section.slug} to={`/about/${section.slug}`} className="group relative flex aspect-[4/5] items-end overflow-hidden bg-ink focus-visible:outline focus-visible:outline-4 focus-visible:outline-orange-500"><img src={section.image || cardImages[section.slug] || originsImage} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><span className="absolute inset-0 bg-gradient-to-t from-[#102b32]/95 via-[#102b32]/20 to-transparent" /><span className="relative p-6 text-white"><span className="font-arson block text-xl font-bold">{section.title}</span></span></Link>)}</div></div></section>
-    <FooterImageBand src={footerImage} alt="Discover Uganda with Uganda Family Tours" zoom={1.14} onInquiry={onInquiry} />
+    <section className="bg-[#f8ead9] py-16 md:py-24"><div className="container-custom"><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{content.sections.map((section) => section.active && <Link key={section.slug} to={`/about/${section.slug}`} className="group relative flex aspect-[6/5] items-end overflow-hidden bg-ink focus-visible:outline focus-visible:outline-4 focus-visible:outline-orange-500"><img src={section.image || cardImages[section.slug] || originsImage} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><span className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" /><span className="relative p-6 text-white"><span className="font-arson block text-lg font-medium">{section.title}</span></span></Link>)}</div></div></section>
+    <TripPlanningSection onInquiry={onInquiry} />
   </main>
 }
 export function AboutDetailPage({ onInquiry }: { onInquiry: () => void }) {
@@ -57,5 +57,5 @@ export function AboutDetailPage({ onInquiry }: { onInquiry: () => void }) {
   const index = content.sections.findIndex(s => s.slug === slug && s.active)
   const section = content.sections[index]
   if (!section) return <main className="container-custom min-h-[50vh] pt-36"><h1 className="font-arson text-3xl font-bold">Page not found</h1><Link className="mt-6 inline-block underline" to="/about">Return to About Us</Link></main>
-  return <main className="bg-[#FECF97] text-ink"><Hero image={section.heroImage || section.image || images[section.slug] || originsImage} title={section.title} intro={section.description} /><section className="section-padding"><div className="container-custom mx-auto max-w-4xl text-center"><Link to="/about" className="mb-8 inline-block font-semibold underline underline-offset-4">&larr; About Us</Link><h2 className="font-arson mb-7 text-3xl font-bold md:text-4xl">{section.title}</h2><Paragraphs text={section.body} /></div></section><FooterImageBand src={footerImage} alt="Discover Uganda with Uganda Family Tours" zoom={1.14} onInquiry={onInquiry} /></main>
+  return <main className="bg-[#FECF97] text-ink"><Hero image={section.heroImage || section.image || images[section.slug] || originsImage} title={section.title} /><section className="section-padding"><div className="container-custom mx-auto max-w-4xl text-center"><Link to="/about" className="mb-8 inline-block font-semibold underline underline-offset-4">&larr; About Us</Link><h2 className="font-arson mb-7 text-3xl font-bold md:text-4xl">{section.title}</h2><Paragraphs text={section.body} /></div></section><TripPlanningSection onInquiry={onInquiry} /></main>
 }
