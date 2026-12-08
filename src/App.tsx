@@ -5,6 +5,7 @@ import { Footer } from './components/Footer'
 import { TripPlanningSection } from './components/TripPlanningSection'
 import { BookingModal } from './components/BookingModal'
 import { InquiryModal } from './components/InquiryModal'
+import { GuidedInquiry } from './components/GuidedInquiry'
 import { ScrollToTop } from './components/ScrollToTop'
 import { MobileBottomNav } from './components/navigation/MobileBottomNav'
 import { HomePage } from './pages/HomePage'
@@ -19,6 +20,7 @@ import type { HomeCustomizationContent } from './types/homeCustomization'
 function App() {
   const [isBookingOpen, setIsBookingOpen] = useState(false)
   const [isInquiryOpen, setIsInquiryOpen] = useState(false)
+  const [isGuidedInquiryOpen, setIsGuidedInquiryOpen] = useState(false)
   const [bookingTour, setBookingTour] = useState<Tour | undefined>(tours[0])
   const [activeTourPackageId, setActiveTourPackageId] = useState<string | undefined>()
   const [inquiryPackageId, setInquiryPackageId] = useState<string | undefined>()
@@ -70,8 +72,8 @@ function App() {
       <div key={location.pathname} className="page-transition">
         <Routes>
           <Route path="/" element={<HomePage customization={homeCustomization} onInquiry={openInquiry} />} />
-          <Route path="/about" element={<AboutPage onInquiry={openInquiry} />} />
-          <Route path="/about/:slug" element={<AboutDetailPage onInquiry={openInquiry} />} />
+          <Route path="/about" element={<AboutPage onInquiry={() => setIsGuidedInquiryOpen(true)} />} />
+          <Route path="/about/:slug" element={<AboutDetailPage onInquiry={() => setIsGuidedInquiryOpen(true)} />} />
           <Route path="/tours" element={<ToursPage onInquiry={openInquiry} />} />
           <Route path="/tours/:tourId" element={<ItineraryRoute onBook={openBooking} onPackageLoad={setActiveTourPackageId} />} />
         </Routes>
@@ -81,6 +83,7 @@ function App() {
       <MobileBottomNav navigation={homeCustomization.nav} />
       <BookingModal isOpen={isBookingOpen} tour={bookingTour} onClose={() => setIsBookingOpen(false)} />
       <InquiryModal isOpen={isInquiryOpen} packageId={inquiryPackageId} onClose={() => setIsInquiryOpen(false)} />
+      {isGuidedInquiryOpen && <GuidedInquiry onClose={() => setIsGuidedInquiryOpen(false)} />}
     </div>
   )
 }

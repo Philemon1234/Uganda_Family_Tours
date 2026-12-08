@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { CurrencyCode, ExchangeRates } from '../utils/currency'
-import { formatCardPrice, formatPrice, formatPriceRange } from '../utils/currency'
+import { convertFromUSD, formatCardPrice, formatPrice, formatPriceRange } from '../utils/currency'
 
 export type LanguageCode = 'en-US' | 'en-GB' | 'es' | 'fr' | 'de' | 'ru' | 'nl' | 'ar'
 
@@ -36,6 +36,7 @@ type LocaleContextValue = {
   formatCurrency: (amountUSD: number) => string
   formatCardCurrency: (amountUSD: number) => string
   formatCurrencyIn: (amountUSD: number, currencyCode: CurrencyCode) => string
+  convertCurrencyIn: (amountUSD: number, currencyCode: CurrencyCode) => number
   formatCurrencyRange: (minUSD: number, maxUSD: number | null) => string
 }
 
@@ -195,6 +196,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     formatCurrencyIn: (amountUSD, currencyCode) => {
       return formatPrice(amountUSD, currencyCode, exchangeRates ?? undefined)
     },
+    convertCurrencyIn: (amountUSD, currencyCode) => convertFromUSD(amountUSD, currencyCode, exchangeRates ?? undefined),
     formatCurrencyRange: (minUSD, maxUSD) => formatPriceRange(minUSD, maxUSD, currency, exchangeRates ?? undefined),
   }), [currency, currentLanguage, exchangeRates, i18n, requestedCurrency])
 

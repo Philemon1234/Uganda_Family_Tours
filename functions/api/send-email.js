@@ -444,11 +444,19 @@ export async function onRequestPost({ request, env }) {
   } catch (error) {
     console.error('Email delivery failed:', error instanceof Error ? error.message : String(error))
 
-    return jsonResponse(502, {
-      success: false,
+    if (!mail.formData.guidedTrip) {
+      return jsonResponse(502, {
+        success: false,
+        saved: true,
+        emailSent: false,
+        error: 'Your submission was saved, but email notification failed.',
+      })
+    }
+    return jsonResponse(200, {
+      success: true,
       saved: true,
       emailSent: false,
-      error: error instanceof Error ? error.message : 'Email delivery failed.',
+      message: 'Your inquiry was saved. Email notification is unavailable.',
     })
   }
 

@@ -16,6 +16,7 @@ type InquiryEmailInput = {
   email: string
   phone: string
   message: string
+  guidedTrip?: Record<string, unknown>
 }
 
 type BookingEmailInput = {
