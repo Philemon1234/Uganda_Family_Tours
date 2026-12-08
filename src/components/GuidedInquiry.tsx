@@ -37,7 +37,10 @@ export function GuidedInquiry({ onClose }: { onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const steps = form.certainty === 'Help me decide' ? [0, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6, 7]
   const index = steps.indexOf(step)
-  const update = <K extends keyof Form>(key: K, value: Form[K]) => setForm(current => ({ ...current, [key]: value }))
+  const update = <K extends keyof Form>(key: K, value: Form[K]) => {
+    setForm(current => ({ ...current, [key]: value }))
+    setStatus(current => current === 'Please complete your name, a valid email, phone number and contact consent.' ? '' : current)
+  }
   useEffect(() => {
     let active = true
     void getPublishedTourPackages().then(data => { if (active) setPackages(data) }).catch(() => { if (active) setPackages([]) })
@@ -63,6 +66,7 @@ export function GuidedInquiry({ onClose }: { onClose: () => void }) {
   const back = () => { if (index > 0) { setStep(steps[index - 1]); setStatus('') } }
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
+    if (step !== 7) return
     if (!form.firstName.trim() || !form.lastName.trim() || !/^\S+@\S+\.\S+$/.test(form.email) || !form.phone.trim() || !form.consent) { setStatus('Please complete your name, a valid email, phone number and contact consent.'); return }
     const message = [
       'Guided trip planning inquiry', `Destination certainty: ${form.certainty}`, `Destinations: ${form.certainty === 'Help me decide' ? 'Help me decide' : form.destinations.join(', ')}`, `Experiences: ${form.experiences.join(', ') || 'Not specified'}`,
@@ -89,7 +93,7 @@ export function GuidedInquiry({ onClose }: { onClose: () => void }) {
       <header className="guided-header"><img className="guided-logo" src={plannerLogo} alt="Uganda Family Tours" /><button ref={closeRef} type="button" aria-label="Close trip planner" onClick={onClose} disabled={sending}><FaXmark /></button></header>
       <div className="guided-scroll"><div className="guided-card">
         {!success && <div className="guided-progress" role="progressbar" aria-label="Trip planning progress" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={index + 1}>{steps.map((item, i) => <div key={item} className={i <= index ? 'complete' : ''}>{i === index && <img className="guided-gorilla-icon" src={gorillaIcon} alt="" />}</div>)}</div>}
-        {success ? <div className="guided-content guided-success"><h2 id="guided-title" tabIndex={-1}>Thank you for your inquiry</h2><p>Our travel team will be in touch to help plan your journey.</p><button type="button" className="guided-next" onClick={onClose}>Close</button></div> : <form onSubmit={submit} className="guided-form">
+        {success ? <div className="guided-content guided-success"><h2 id="guided-title" tabIndex={-1}>Thank you for your inquiry</h2><p>Our travel team will be in touch to help plan your journey.</p><button type="button" className="guided-next" onClick={onClose}>Close</button></div> : <form onSubmit={submit} className="guided-form" noValidate>
           <div className="guided-content" key={step}><h2 id="guided-title" tabIndex={-1} ref={titleRef}>{headings[step]}</h2>
             {step === 0 && <><p>Tell us a little about your trip, and our local experts will help bring it to life.</p><h3>Do you know where you want to travel?</h3><div className="guided-choices three">{['Yes, I do!', 'I have an idea, need advice', 'Help me decide'].map(value => choice(value, form.certainty === value, () => update('certainty', value)))}</div></>}
             {step === 1 && <><p>Choose the destinations you have in mind.</p><div className="guided-choices">{destinations.map(value => choice(value, form.destinations.includes(value), () => update('destinations', toggle(form.destinations, value))))}</div></>}

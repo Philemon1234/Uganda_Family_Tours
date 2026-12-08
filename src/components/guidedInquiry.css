@@ -113,3 +113,18 @@
 .guided-slider input[type=range]::-webkit-slider-runnable-track{background:transparent}
 .guided-slider input[type=range]::-moz-range-track{background:transparent}
 .guided-success{display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+.guided-contact .guided-fields label{color:#323b38;font-size:14px;font-weight:500}
+.guided-contact .guided-fields input:not([type=checkbox]),.guided-contact .guided-fields textarea{border:1px solid #d1d8d3;border-radius:6px;background:#fff;padding:12px 14px;color:#202820;transition:border-color .2s,box-shadow .2s}
+.guided-contact .guided-fields input:not([type=checkbox]){min-height:48px}
+.guided-contact .guided-fields textarea{min-height:150px}
+.guided-contact .guided-fields input::placeholder,.guided-contact .guided-fields textarea::placeholder{color:#929b96}
+.guided-contact .guided-fields input:not([type=checkbox]):hover,.guided-contact .guided-fields textarea:hover{border-color:#a4aea7}
+.guided-contact .guided-fields input:not([type=checkbox]):focus,.guided-contact .guided-fields textarea:focus{outline:none;border-color:#f4770b;box-shadow:0 0 0 3px #f4770b26}
+.guided-contact .guided-check input{width:17px;height:17px;flex-shrink:0}
+.guided-error{border:1px solid #f2d0c9;border-radius:6px;line-height:1.45}
+
+.guided-fields.compact label{color:#323b38;font-size:14px;font-weight:500}
+.guided-fields.compact select{min-height:48px;padding:12px 14px;border:1px solid #d1d8d3;border-radius:6px;background-color:#fff;color:#202820;transition:border-color .2s,box-shadow .2s}
+.guided-fields.compact select:hover{border-color:#a4aea7}
+.guided-fields.compact select:focus{outline:none;border-color:#f4770b;box-shadow:0 0 0 3px #f4770b26}
