@@ -128,3 +128,25 @@
 .guided-fields.compact select{min-height:48px;padding:12px 14px;border:1px solid #d1d8d3;border-radius:6px;background-color:#fff;color:#202820;transition:border-color .2s,box-shadow .2s}
 .guided-fields.compact select:hover{border-color:#a4aea7}
 .guided-fields.compact select:focus{outline:none;border-color:#f4770b;box-shadow:0 0 0 3px #f4770b26}
+
+/* Fit the planner to the phone viewport, expanding only for longer forms. */
+@media(max-width:700px){
+  .guided-header{height:56px}
+  .guided-scroll{padding:10px 12px 12px}
+  .guided-card{height:auto;min-height:calc(100dvh - 118px);padding:28px 18px 20px}
+  .guided-progress{margin:12px 0 28px}
+  .guided-content h2{font-size:23px}
+  .guided-content h3{margin:20px 0 14px}
+  .guided-content>p{margin:12px auto;line-height:1.4}
+  .guided-choices,.guided-choices.three{margin-top:20px}
+  .guided-fields.compact{margin:20px auto}
+  .guided-tabs{margin:20px 0}
+  .guided-year{margin:18px auto}
+  .guided-months button{padding:11px 6px;min-height:42px}
+  .guided-duration{margin:20px auto 8px}
+  .guided-calendar{margin:20px auto}
+  .guided-contact{margin-top:20px;gap:18px}
+  .guided-contact .guided-fields textarea{min-height:100px}
+  .guided-actions{margin-top:20px}
+  .guided-help{margin:10px 0 0;line-height:1.4}
+}
