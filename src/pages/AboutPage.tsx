@@ -25,7 +25,8 @@ function useAboutContent() {
     async function load() {
       const { data, error } = await client.from('homepage_customizations').select('published_content').eq('page_key', 'about').maybeSingle()
       if (!error && mounted && data?.published_content && Object.keys(data.published_content).length) {
-        setContent({ ...defaults, ...data.published_content } as Content)
+        const saved = { ...defaults, ...data.published_content } as Content
+        setContent({ ...saved, founderRole: saved.founderRole.trim().toLowerCase() === 'who we are' ? defaults.founderRole : saved.founderRole })
       }
     }
     void load()
@@ -44,9 +45,8 @@ export function AboutPage({ onInquiry }: { onInquiry: () => void }) {
   const content = useAboutContent()
   return <main className="bg-[#FECF97] text-ink">
     <Hero image={content.heroImage || originsImage} title={content.title} />
-    {content.intro && <p className="bg-[#FECF97] px-6 pt-12 text-center text-xl">{content.intro}</p>}
     <section className="section-padding"><div className="container-custom mx-auto max-w-4xl">
-      <div className="text-center"><p className="mb-4 text-xl font-bold">{content.founderName}</p><p className="mb-6 mt-3 font-semibold">{content.founderRole}</p><Paragraphs text={content.founderIntro} />{content.sections.some(s => s.slug === 'our-story' && s.active) && <Link to="/about/our-story" className="mt-7 inline-flex items-center gap-2 font-bold text-ink underline underline-offset-4">{content.storyLinkText} <FiArrowRight /></Link>}</div>
+      <div className="text-center"><p className="mb-6 mt-3 font-semibold">{content.founderRole}</p><Paragraphs text={content.founderIntro} />{content.sections.some(s => s.slug === 'our-story' && s.active) && <Link to="/about/our-story" className="mt-7 inline-flex items-center gap-2 font-bold text-ink underline underline-offset-4">{content.storyLinkText} <FiArrowRight /></Link>}</div>
     </div></section>
     <section className="bg-[#f8ead9] py-16 md:py-24"><div className="container-custom"><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{content.sections.map((section) => section.active && <Link key={section.slug} to={`/about/${section.slug}`} className="group relative flex aspect-[6/5] items-end overflow-hidden bg-ink focus-visible:outline focus-visible:outline-4 focus-visible:outline-orange-500"><img src={section.image || cardImages[section.slug] || originsImage} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><span className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" /><span className="relative p-6 text-white"><span className="font-arson block text-lg font-medium">{section.title}</span></span></Link>)}</div></div></section>
     <TripPlanningSection onInquiry={onInquiry} content={content} />
