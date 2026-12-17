@@ -6,6 +6,7 @@ import { TripPlanningSection } from './components/TripPlanningSection'
 import { BookingModal } from './components/BookingModal'
 import { InquiryModal } from './components/InquiryModal'
 import { GuidedInquiry } from './components/GuidedInquiry'
+import { WebsiteAnalyticsTracker } from './components/WebsiteAnalyticsTracker'
 import { ScrollToTop } from './components/ScrollToTop'
 import { MobileBottomNav } from './components/navigation/MobileBottomNav'
 import { HomePage } from './pages/HomePage'
@@ -68,6 +69,7 @@ function App() {
   return (
     <div className="min-h-screen bg-white pb-24 font-sans text-ink lg:pb-0">
       <ScrollToTop />
+      <WebsiteAnalyticsTracker />
       <Navbar customization={homeCustomization} onInquiry={openInquiry} />
       <div key={location.pathname} className="page-transition">
         <Routes>

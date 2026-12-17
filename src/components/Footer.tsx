@@ -72,6 +72,7 @@ export function Footer({ customization }: { customization: HomeCustomizationCont
           <div className="flex gap-5">
             <a href="#" className="hover:text-primary">{t('footer.privacy')}</a>
             <a href="#" className="hover:text-primary">{t('footer.terms')}</a>
+            <button type="button" className="hover:text-primary" onClick={() => window.dispatchEvent(new Event('uft-analytics-preferences'))}>Analytics preferences</button>
           </div>
         </div>
       </div>
