@@ -103,7 +103,7 @@ export function MobileBottomNav({ navigation, contact }: { navigation: HomeCusto
     setSelectedItem(itemId)
     setIsSidebarOpen(false)
 
-    if (href && !href.startsWith('http') && location.pathname === href) {
+    if (!isSidebarOpen && href && !href.startsWith('http') && location.pathname === href) {
       scrollToTop()
     }
   }

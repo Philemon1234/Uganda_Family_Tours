@@ -26,6 +26,7 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation, contact }: Mo
   const { t } = useTranslation()
   const location = useLocation()
   const closeRef = useRef(onClose)
+  const drawerRef = useRef<HTMLElement>(null)
   closeRef.current = onClose
   const drawerItems = navigation.links.filter(item => isSafeHeroLink(item.href) && item.id.toLowerCase() !== 'whatsapp' && !/(wa\.me|whatsapp\.com)/i.test(item.href))
   const socialHref = (id: string, fallback: string) => contact.socials.find(link => link.id.toLowerCase() === id || link.label.toLowerCase() === id || link.href.toLowerCase().includes(`${id}.com`))?.href || fallback
@@ -37,26 +38,36 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation, contact }: Mo
       if (event.key === 'Escape') closeRef.current()
     }
 
-    const scrollY = window.scrollY
-    const path = window.location.pathname
     const body = document.body
-    const previous = { overflow: body.style.overflow, position: body.style.position, top: body.style.top, width: body.style.width }
+    const previousOverflow = body.style.overflow
     const rootOverflow = document.documentElement.style.overflow
     body.style.overflow = 'hidden'
-    body.style.position = 'fixed'
-    body.style.top = `-${scrollY}px`
-    body.style.width = '100%'
     document.documentElement.style.overflow = 'hidden'
+    let lastTouchY = 0
+    const onTouchStart = (event: TouchEvent) => { lastTouchY = event.touches[0]?.clientY ?? 0 }
+    const onTouchMove = (event: TouchEvent) => {
+      const drawer = drawerRef.current
+      const touchY = event.touches[0]?.clientY ?? lastTouchY
+      const delta = touchY - lastTouchY
+      lastTouchY = touchY
+      if (!drawer || !(event.target instanceof Node) || !drawer.contains(event.target)) {
+        event.preventDefault()
+        return
+      }
+      const atTop = drawer.scrollTop <= 0
+      const atBottom = drawer.scrollTop + drawer.clientHeight >= drawer.scrollHeight - 1
+      if ((atTop && delta > 0) || (atBottom && delta < 0)) event.preventDefault()
+    }
     window.addEventListener('keydown', onKeyDown)
+    document.addEventListener('touchstart', onTouchStart, { passive: true })
+    document.addEventListener('touchmove', onTouchMove, { passive: false })
 
     return () => {
-      body.style.overflow = previous.overflow
-      body.style.position = previous.position
-      body.style.top = previous.top
-      body.style.width = previous.width
+      body.style.overflow = previousOverflow
       document.documentElement.style.overflow = rootOverflow
-      if (window.location.pathname === path) window.scrollTo(0, scrollY)
       window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('touchstart', onTouchStart)
+      document.removeEventListener('touchmove', onTouchMove)
     }
   }, [isOpen])
 
@@ -76,6 +87,7 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation, contact }: Mo
         onClick={onClose}
       />
       <aside
+        ref={drawerRef}
         role="dialog"
         aria-modal="true"
         className={`relative flex h-[100dvh] w-full flex-col overflow-y-auto overscroll-contain bg-white shadow-[20px_0_50px_rgba(0,0,0,0.18)] transition-transform duration-300 ease-out ${
