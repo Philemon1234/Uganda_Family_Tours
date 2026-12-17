@@ -67,7 +67,7 @@ export function Footer({ customization }: { customization: HomeCustomizationCont
         </div>
       </div>
       <div className="border-t border-white/10 py-4 md:py-5">
-        <div className="container-custom flex flex-col gap-2 text-xs text-white/60 md:flex-row md:items-center md:justify-between md:text-sm">
+        <div className="container-custom flex flex-col gap-2 text-xs tracking-[0.005em] text-white/60 md:flex-row md:items-center md:justify-between md:text-sm">
           <p>{t('footer.rights', { year: currentYear })}</p>
           <div className="flex gap-5">
             <a href="#" className="hover:text-primary">{t('footer.privacy')}</a>
