@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
@@ -25,6 +25,8 @@ const labelKeys: Record<string, string> = { home: 'navbar.home', tours: 'navbar.
 export function MobileSidebarDrawer({ isOpen, onClose, navigation, contact }: MobileSidebarDrawerProps) {
   const { t } = useTranslation()
   const location = useLocation()
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
   const drawerItems = navigation.links.filter(item => isSafeHeroLink(item.href) && item.id.toLowerCase() !== 'whatsapp' && !/(wa\.me|whatsapp\.com)/i.test(item.href))
   const socialHref = (id: string, fallback: string) => contact.socials.find(link => link.id.toLowerCase() === id || link.label.toLowerCase() === id || link.href.toLowerCase().includes(`${id}.com`))?.href || fallback
 
@@ -32,17 +34,31 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation, contact }: Mo
     if (!isOpen) return
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') closeRef.current()
     }
 
-    document.body.style.overflow = 'hidden'
+    const scrollY = window.scrollY
+    const path = window.location.pathname
+    const body = document.body
+    const previous = { overflow: body.style.overflow, position: body.style.position, top: body.style.top, width: body.style.width }
+    const rootOverflow = document.documentElement.style.overflow
+    body.style.overflow = 'hidden'
+    body.style.position = 'fixed'
+    body.style.top = `-${scrollY}px`
+    body.style.width = '100%'
+    document.documentElement.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeyDown)
 
     return () => {
-      document.body.style.overflow = ''
+      body.style.overflow = previous.overflow
+      body.style.position = previous.position
+      body.style.top = previous.top
+      body.style.width = previous.width
+      document.documentElement.style.overflow = rootOverflow
+      if (window.location.pathname === path) window.scrollTo(0, scrollY)
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [isOpen, onClose])
+  }, [isOpen])
 
   const isActive = (href: string) => {
     const path = href.split(/[?#]/)[0]
@@ -62,7 +78,7 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation, contact }: Mo
       <aside
         role="dialog"
         aria-modal="true"
-        className={`relative flex h-[100dvh] w-[88vw] max-w-[400px] flex-col overflow-y-auto bg-white shadow-[20px_0_50px_rgba(0,0,0,0.18)] transition-transform duration-300 ease-out ${
+        className={`relative flex h-[100dvh] w-full flex-col overflow-y-auto overscroll-contain bg-white shadow-[20px_0_50px_rgba(0,0,0,0.18)] transition-transform duration-300 ease-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
