@@ -39,7 +39,7 @@ function Paragraphs({ text }: { text: string }) {
   return <div className="space-y-5 text-base leading-8 text-[#4f4a32] md:text-lg">{text.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
 }
 function Hero({ image, title }: { image: string; title: string }) {
-  return <section className="relative flex min-h-[75svh] items-center justify-center overflow-hidden bg-ink px-5 pb-14 pt-28 text-center text-white md:min-h-[85svh] lg:min-h-[95vh]"><img src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" /><div className="absolute inset-0 bg-black/20" /><div className="relative w-full max-w-3xl"><h1 className="font-arson break-words text-4xl font-bold md:text-6xl">{title}</h1></div></section>
+  return <section className="about-hero-section relative flex min-h-[75svh] items-center justify-center overflow-hidden bg-ink px-5 pb-14 pt-28 text-center text-white md:min-h-[85svh] lg:min-h-[95vh]"><img src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" /><div className="absolute inset-0 bg-black/20" /><div className="relative w-full max-w-3xl"><h1 className="font-arson break-words text-4xl font-bold md:text-6xl">{title}</h1></div></section>
 }
 export function AboutPage({ onInquiry }: { onInquiry: () => void }) {
   const content = useAboutContent()

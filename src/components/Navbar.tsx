@@ -43,14 +43,19 @@ export function Navbar({ customization, onInquiry }: NavbarProps) {
 
   useEffect(() => {
     function updateHeaderState() {
-      if (location.pathname !== '/') {
+      const isHome = location.pathname === '/'
+      const isAbout = location.pathname === '/about' || location.pathname.startsWith('/about/')
+      if (!isHome && !isAbout) {
         setIsPastHero(true)
         return
       }
 
-      const heroSection = document.querySelector('.home-hero-section')
-      const heroBottom = heroSection instanceof HTMLElement ? heroSection.offsetHeight : window.innerHeight * 0.9
-      setIsPastHero(window.scrollY > heroBottom - 96)
+      const heroSection = document.querySelector(isHome ? '.home-hero-section' : '.about-hero-section')
+      if (heroSection instanceof HTMLElement) {
+        setIsPastHero(heroSection.getBoundingClientRect().bottom < 96)
+      } else {
+        setIsPastHero(isAbout || window.scrollY > window.innerHeight * 0.9 - 96)
+      }
     }
 
     updateHeaderState()
