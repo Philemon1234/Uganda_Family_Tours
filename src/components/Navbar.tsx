@@ -67,7 +67,7 @@ export function Navbar({ customization, onInquiry }: NavbarProps) {
     <header
       className={`site-header fixed left-0 right-0 top-0 z-40 border-b text-white shadow-[0_12px_35px_rgb(0_0_0_/_0.16)] backdrop-blur-sm transition-[background-color,border-color,box-shadow] duration-300 ${
         isPastHero
-          ? 'border-white/10 bg-primary shadow-[0_14px_38px_rgb(0_0_0_/_0.2)]'
+          ? 'border-white/10 bg-[#25424C] shadow-[0_14px_38px_rgb(0_0_0_/_0.2)]'
           : 'border-white/15 bg-transparent'
       } ${
         isAtFooterBottom ? 'site-header-hidden-mobile' : ''
@@ -107,7 +107,7 @@ export function Navbar({ customization, onInquiry }: NavbarProps) {
             className="navbar-inquiry-button hidden lg:inline-flex"
             href={ctaHref}
             onClick={event => { if (ctaHref === '#inquiry') { event.preventDefault(); onInquiry() } }}
-            style={{ backgroundColor: isPastHero ? '#25424C' : customization.nav.inquiryButton.color }}
+            style={{ backgroundColor: isPastHero ? '#FB770D' : customization.nav.inquiryButton.color }}
           >
             {customization.nav.inquiryButton.text || t('navbar.talkToSpecialist')}
           </a>

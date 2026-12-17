@@ -80,7 +80,7 @@ function App() {
       </div>
       {location.pathname.startsWith('/tours/') && <TripPlanningSection onInquiry={openInquiry} />}
       <Footer customization={homeCustomization} />
-      <MobileBottomNav navigation={homeCustomization.nav} />
+      <MobileBottomNav navigation={homeCustomization.nav} contact={homeCustomization.footer} />
       <BookingModal isOpen={isBookingOpen} tour={bookingTour} onClose={() => setIsBookingOpen(false)} />
       <InquiryModal isOpen={isInquiryOpen} packageId={inquiryPackageId} onClose={() => setIsInquiryOpen(false)} />
       {isGuidedInquiryOpen && <GuidedInquiry onClose={() => setIsGuidedInquiryOpen(false)} />}

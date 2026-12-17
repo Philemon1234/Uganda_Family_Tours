@@ -126,6 +126,7 @@ export const defaultHomeCustomization: HomeCustomizationContent = {
     ],
     socials: [
       { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/ugandafamilytours' },
+      { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/ugandafamilytours/' },
       { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@ugandafamilytours/shorts' },
       { id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/256703543027' },
     ],

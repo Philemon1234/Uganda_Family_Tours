@@ -27,7 +27,7 @@ const navItems: NavItem[] = [
   { id: 'whatsapp', href: 'https://wa.me/256703543027', icon: RiWhatsappFill },
 ]
 
-export function MobileBottomNav({ navigation }: { navigation: HomeCustomizationContent['nav'] }) {
+export function MobileBottomNav({ navigation, contact }: { navigation: HomeCustomizationContent['nav']; contact: HomeCustomizationContent['footer'] }) {
   const { t } = useTranslation()
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [selectedItem, setSelectedItem] = useState<string | null>(null)
@@ -114,7 +114,7 @@ export function MobileBottomNav({ navigation }: { navigation: HomeCustomizationC
 
   return (
     <>
-      <MobileSidebarDrawer isOpen={isSidebarOpen} onClose={closeSidebar} navigation={navigation} />
+      <MobileSidebarDrawer isOpen={isSidebarOpen} onClose={closeSidebar} navigation={navigation} contact={contact} />
       <button
         type="button"
         className={`fixed bottom-[7.25rem] right-5 z-[95] grid h-12 w-12 place-items-center rounded-full bg-primary text-xl text-white shadow-[0_14px_34px_rgba(0,0,0,0.22)] transition duration-300 ease-out lg:hidden ${

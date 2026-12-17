@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next'
 import {
   FaFacebookF,
   FaTimes,
-  FaWhatsapp,
+  FaInstagram,
   FaYoutube,
 } from 'react-icons/fa'
 import logo from '../../assets/UFT-Logo-PNG.png'
-import { FiArrowUpRight, FiChevronRight } from 'react-icons/fi'
+import { FiArrowUpRight, FiChevronRight, FiMail, FiMapPin, FiPhone } from 'react-icons/fi'
 import type { HomeCustomizationContent } from '../../types/homeCustomization'
 import { isSafeHeroLink } from '../../utils/heroSlider'
 
@@ -16,17 +16,17 @@ type MobileSidebarDrawerProps = {
   isOpen: boolean
   onClose: () => void
   navigation: HomeCustomizationContent['nav']
+  contact: HomeCustomizationContent['footer']
 }
 
 const defaultLabels: Record<string, string> = { home: 'Home', tours: 'Tours', about: 'About Us' }
 const labelKeys: Record<string, string> = { home: 'navbar.home', tours: 'navbar.tours', about: 'navbar.about' }
 
-export function MobileSidebarDrawer({ isOpen, onClose, navigation }: MobileSidebarDrawerProps) {
+export function MobileSidebarDrawer({ isOpen, onClose, navigation, contact }: MobileSidebarDrawerProps) {
   const { t } = useTranslation()
   const location = useLocation()
-  const drawerItems = navigation.links.filter(item => isSafeHeroLink(item.href)).map(item => ({ ...item }))
-  // Preserve the existing mobile WhatsApp shortcut alongside the managed links.
-  if (!drawerItems.some(item => item.href === 'https://wa.me/256703543027')) drawerItems.push({ id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/256703543027' })
+  const drawerItems = navigation.links.filter(item => isSafeHeroLink(item.href) && item.id.toLowerCase() !== 'whatsapp' && !/(wa\.me|whatsapp\.com)/i.test(item.href))
+  const socialHref = (id: string, fallback: string) => contact.socials.find(link => link.id.toLowerCase() === id || link.label.toLowerCase() === id || link.href.toLowerCase().includes(`${id}.com`))?.href || fallback
 
   useEffect(() => {
     if (!isOpen) return
@@ -119,11 +119,18 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation }: MobileSideb
           })}
         </nav>
 
-        <div className="mt-auto bg-[#f2f2f2] px-5 pb-32 pt-8">
+        <div className="mt-auto bg-[#f2f2f2] px-5 pb-32 pt-7">
+          <p className="text-sm font-semibold text-ink">{t('footer.contact')}</p>
+          <div className="mt-4 space-y-3 text-sm text-ink">
+            {contact.phone && <a className="flex items-center gap-3 break-all hover:text-primary" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}><FiPhone className="shrink-0" aria-hidden="true" />{contact.phone}</a>}
+            {contact.email && <a className="flex items-center gap-3 break-all hover:text-primary" href={`mailto:${contact.email}`}><FiMail className="shrink-0" aria-hidden="true" />{contact.email}</a>}
+            {(contact.location || t('footer.location')) && <p className="flex items-center gap-3"><FiMapPin className="shrink-0" aria-hidden="true" />{contact.location || t('footer.location')}</p>}
+          </div>
+          <div className="mt-6 border-t border-black/15 pt-5">
           <p className="text-sm font-semibold text-ink">{t('footer.social')}</p>
-          <div className="mt-6 flex justify-center gap-3 border-t border-black/15 pt-5">
+          <div className="mt-4 flex gap-3">
             <a
-              href="https://www.facebook.com/ugandafamilytours"
+              href={socialHref('facebook', 'https://www.facebook.com/ugandafamilytours')}
               aria-label={t('social.facebook')}
               target="_blank"
               rel="noreferrer"
@@ -132,7 +139,16 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation }: MobileSideb
               <FaFacebookF />
             </a>
             <a
-              href="https://www.youtube.com/@ugandafamilytours/shorts"
+              href={socialHref('instagram', 'https://www.instagram.com/ugandafamilytours/')}
+              aria-label="Instagram"
+              target="_blank"
+              rel="noreferrer"
+              className="grid h-10 w-10 place-items-center rounded-full border border-ink text-sm text-ink transition hover:bg-ink hover:text-white"
+            >
+              <FaInstagram />
+            </a>
+            <a
+              href={socialHref('youtube', 'https://www.youtube.com/@ugandafamilytours/shorts')}
               aria-label={t('social.youtube')}
               target="_blank"
               rel="noreferrer"
@@ -140,15 +156,7 @@ export function MobileSidebarDrawer({ isOpen, onClose, navigation }: MobileSideb
             >
               <FaYoutube />
             </a>
-            <a
-              href="https://wa.me/256703543027"
-              aria-label={t('social.whatsapp')}
-              target="_blank"
-              rel="noreferrer"
-              className="grid h-10 w-10 place-items-center rounded-full border border-ink text-sm text-ink transition hover:bg-ink hover:text-white"
-            >
-              <FaWhatsapp />
-            </a>
+          </div>
           </div>
         </div>
       </aside>
